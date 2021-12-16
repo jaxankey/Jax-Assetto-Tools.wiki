@@ -26,6 +26,8 @@ This repository is for me to remember how I configured my Assetto Corsa (AC) Ubu
 
 In principle, the rest of this document will work with any Ubuntu- or Debian-based Linux server, and can be readily adapted to other operating systems. 
 
+
+
 # Installing and Running an Assetto Server on Ubuntu
 
 Once we have a remote Ubuntu server with `ssh` access via an identity file, we can login with a command like `ssh -i "C:\local\path\to\identity_file.pem" username@blah-blah` (AWS provides this command via the "Connect" button associated with your instance, under "SSH Client"). To get a nice version of `ssh` on a Windows machine, I recommend [Cygwin](https://cygwin.com/): run the installer, and make sure to include the latest `OpenSSH` package; then the Windows console will have these command. Note this comes with `scp`, which allows for uploading over `ssh` connections (used by the content uploader!), but for simple file transfers you can also use something like [FileZilla](https://filezilla-project.org/), connecting via "SFTP" with the same identity file.
@@ -85,26 +87,34 @@ If you want to stop the server, you can do so from `htop`, or run a command like
 pkill acServer
 ```
 
-## Configuring a Reservations Google Sheet
 
-More to come...
 
-## Other Tools
+# Other Tools
 
-### Uploader
+## Uploader
 
 I've used several server managers, and they're all clunky. All my server settings are the same every week except for the tracks and cars. Also, for pickup races, skins cannot be assigned to drivers, so they may as well just be random. As such, I wrote one that let's me do everything I need in one click. More to come...
 
 ![alt text](https://raw.githubusercontent.com/jaxankey/Jax-Assetto-Tools/main/screenshots/uploader.png)
 
-### Installing & Running
 * Python installation & libraries
 * Relies on 7-zip: Windows needs a path
 
-### Configuring
 
-## Automatically Starting the Race
 
+## Discord Monitor
+
+
+
+## Google Signup Sheet
+
+
+
+## Race Starter
+
+
+
+## Crontab
 Set the server's local timezone, restart crontab, verify local timezone settings:
 ```
 sudo dpkg-reconfigure tzdata
