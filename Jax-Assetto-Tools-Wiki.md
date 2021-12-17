@@ -1,5 +1,5 @@
 # Overview
-The goal of this project is outlined on the [home page](https://github.com/jaxankey/Jax-Assetto-Tools). In this wiki, you will find basic information about Amazon Web Services, detailed information about setting up an Ubuntu Assetto Corsa server, and documentation for a handful of helpful scripts to automate such a server.
+The goal of this project is outlined on the [home page](https://github.com/jaxankey/Jax-Assetto-Tools). In this wiki, you will find basic information about Amazon Web Services, instructions for setting up an Ubuntu Assetto Corsa server, and documentation for a handful of helpful scripts to automate such a server.
 
 # About Amazon Web Services (AWS)
 **About:** I choose AWS to host because they have a very fast internet connection, nearly 100% uptime, and solid security measures. I also don't have any personal information on their network and really do not care if someone smashes their server to pieces, either digitally or mechanically. In Canadia and 'Murrica (at least), AWS offers an ["Always Free Tier"](https://aws.amazon.com/free/), providing 1 full-time processor, plenty of RAM / storage, 15GB of free outbound bandwidth per month, and additional traffic at $0.09 (CAD) per GB. 
