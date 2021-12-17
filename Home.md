@@ -1,21 +1,4 @@
-# Introduction & Motivation
-
-This repository is for me to remember how I configured my Assetto Corsa (AC) Ubuntu server running on Amazon Web Services (AWS), and to not lose the precious, precious scripts I wrote to automate it. Most of this will work for any remote Linux-based AC server, though.
-
-**Targeted Workflow:** I host weekly races with the [League of Perpetual Novices](https://discord.me/LoPeN) with a 24/7 practice server and car reservations via a simple [Google Sheet](https://www.google.ca/sheets/about/). The server is run in "pickup" mode, meaning people who don't sign up can still hop in an unused car at any time. Unfortunately, due to limitations in AC's server code, pickup mode precludes people choosing specific skins. I am also incredibly busy. As such, I need:
- 1. A quick method for choosing a track-cars combo, uploading (via `ssh`), restarting the server, setting up the reservations sheet, and informing everyone on the discord server.
- 2. A discord bot that monitors the server, sending Discord messages with lap times and who is on the server
- 3. A script that grabs the reservation data, reconfigures the server, starts the event, and notifies the Discord group
-
-**To be included here:**
- * Some basic information about Amazon Web Services
- * Instructions for setting up a remote Ubuntu AC server
- * Instructions for setting up a google reservations sheet
- * Information about how to use the scripts
-
-
-
-# Amazon Web Services (AWS)
+# About Amazon Web Services (AWS)
 **About:** I choose AWS to host because they have a very fast internet connection, nearly 100% uptime, and solid security measures. I also don't have any personal information on their network and really do not care if someone smashes their server to pieces, either digitally or mechanically. In Canadia and 'Murrica (at least), AWS offers an ["Always Free Tier"](https://aws.amazon.com/free/), providing 1 full-time processor, plenty of RAM / storage, 15GB of free outbound bandwidth per month, and additional traffic at $0.09 (CAD) per GB. 
 
 **Bandwidth Usage:** Hosting a weekly event with 10-15 drivers (two 40-minute heats, qualifying, and a 24/7 practice server) uses a few GB of outbound bandwidth per month. With the server set to 18 Hz refresh rate (plenty), we measured that ~10 cars use ~170 KiB/s, meaning a solid hour of racing uses about 630 MB. For N clients, the server must send N people N packets each, so this data rate should nominally scale as N *squared*, meaning 24 clients should use at most ~4 GB/hour, while a handful of people randomly practicing during the week use essentially nothing. Additionally, Assetto does some optimization, sending less information for cars that are farther away, meaning N-squared is a generous upper bound. To get a sense of potential cost beyond 15 GB, if you get 40 people to race a full hour 5 times a month, the N-squared upper bound is about 50 GB or ~$5 CAD. This is competitive with my favorite hosting company, [GTX Gaming](https://www.gtxgaming.co.uk/), which provided me 24 slots for about $5-$6 CAD a month (note these could be *fully utilized 24/7*; it's a very different pricing model!). I switched to AWS because we do weekly races and I wanted to automate everything to encourage participation and reduce my workload!
