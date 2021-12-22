@@ -140,7 +140,10 @@ Where `23490` can be any random [unused port](https://en.wikipedia.org/wiki/List
 ```
 systemctl restart sshd
 ```
-To log in, you will now need to specify the port; for `ssh`, include `-p 23490` to match whatever you put in there, so, e.g., `ssh -p 23490 -i "C:\local\path\to\identity_file.pem" username@blah-blah`.
+To log in, you will now need to specify the port; for `ssh`, include `-p 23490` to match whatever you put in there, so the command will look something like 
+```
+ssh -p 23490 -i "C:\local\path\to\identity_file.pem" username@blah-blah`
+```
 
 ## Disable IPV6, Because Why Not
 I don't use IPV6, and it's always better to reduce the "surface" exposed to the internet.
