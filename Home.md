@@ -170,7 +170,7 @@ which should return a 1.
 ## Limit SSH Attempts
 To limit ip's to 6 failed ssh attempts (on port 23490, for example; this should match your ssh port!) in 30 seconds before being (temporarily?) banned,
 ```
-sudo ufw limit 23490/tcp comment 'Jack ssh port rate limit'
+sudo ufw limit 23490/tcp comment 'my x-treeeeeeme ssh port rate limit'
 ```
 To check the status,
 ```
