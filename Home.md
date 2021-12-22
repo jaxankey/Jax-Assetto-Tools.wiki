@@ -128,11 +128,11 @@ systemctl restart sshd
 ```
 
 ## Change the SSH Port
-First make sure you open the port on any firewalls. For AWS, this is done via the web interface in the `Security` tab of the instance.
+First make sure you open the port on any firewalls or else you will not be able to access the new port. For AWS, this is done via the web interface in the `Security` tab of your instance. To change the SSH port, again edit the `sshd_config` file:
 ```
 sudo nano /etc/ssh/sshd_config
 ```
-Uncomment and edit the line so it looks like
+Uncomment and edit the `Port` line so it looks like
 ```
 Port 23490
 ```
@@ -140,8 +140,10 @@ Where `23490` can be any random [unused port](https://en.wikipedia.org/wiki/List
 ```
 systemctl restart sshd
 ```
+To log in, you will now need to specify the port; for `ssh`, include `-p 23490` to match whatever you put in there, so, e.g., `ssh -p 23490 -i "C:\local\path\to\identity_file.pem" username@blah-blah`.
 
-## Disable IPV6
+## Disable IPV6, Because Why Not
+I don't use IPV6, and it's always better to reduce the "surface" exposed to the internet.
 ```
 sudo nano /etc/sysctl.conf
 ```
