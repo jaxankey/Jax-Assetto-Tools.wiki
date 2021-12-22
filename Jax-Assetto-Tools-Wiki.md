@@ -161,3 +161,17 @@ and verify with
 cat /proc/sys/net/ipv6/conf/all/disable_ipv6
 ```
 which should return a 1.
+
+## Limit SSH Attempts
+To limit ip's to 6 failed ssh attempts (on port 23490, for example; this should match your ssh port!) in 30 seconds before being (temporarily?) banned,
+```
+sudo ufw limit 23490/tcp comment 'Jack ssh port rate limit'
+```
+To check the status,
+```
+sudo ufw status
+```
+If it's inactive, you may need to start ufw (be careful!)
+```
+sudo ufw enable
+```
