@@ -108,3 +108,56 @@ sudo service cron restart
 timedatectl
 ```
 More to come...
+
+
+# Securing an Ubuntu Server (a little)
+
+Below are some extra steps I took to lock things down a little bit.
+
+## Forbid Root Access
+```
+sudo nano /etc/ssh/sshd_config
+```
+Uncomment and edit the line so it looks like
+```
+PermitRootLogin no
+```
+Save it and restart sshd with
+```
+systemctl restart sshd
+```
+
+## Change the SSH Port
+First make sure you open the port on any firewalls. For AWS, this is done via the web interface in the `Security` tab of the instance.
+```
+sudo nano /etc/ssh/sshd_config
+```
+Uncomment and edit the line so it looks like
+```
+Port 23490
+```
+Where `23490` can be any random [unused port](https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers) that matches the one you forwarded through your firewall. Save this file and restart sshd with
+```
+systemctl restart sshd
+```
+
+## Disable IPV6
+```
+sudo nano /etc/sysctl.conf
+```
+Add these lines to the end
+```
+# disable ipv6 on the system
+net.ipv6.conf.all.disable_ipv6 = 1
+net.ipv6.conf.default.disable_ipv6 = 1
+net.ipv6.conf.lo.disable_ipv6 = 1
+```
+Save the file and then update with
+```
+sysctl -p
+```
+and verify with
+```
+cat /proc/sys/net/ipv6/conf/all/disable_ipv6
+```
+which should return a 1.
