@@ -167,8 +167,21 @@ cat /proc/sys/net/ipv6/conf/all/disable_ipv6
 ```
 which should return a 1.
 
-## Limit SSH Attempts
-To limit ip's to 6 failed ssh attempts (on port 23490, for example; this should match your ssh port!) in 30 seconds before being (temporarily?) banned,
+## Enable Firewall and Limit SSH Attempts
+To enable the "Uncomplicated Firewall" (UFW),
+```
+sudo ufw enable
+```
+With this running, you will need to enable all the Assetto server ports. For me (and by default), this looks like
+```
+sudo ufw allow 9600 comment 'Assetto main data'
+sudo ufw allow 8081/tcp comment 'Assetto http data'
+```
+I also have the laps web server (see above) running on port 7777, so I added
+```
+sudo ufw allow 7777 comment 'Laps server'
+```
+You will also need to open the ssh port, but it's a good idea to limit ip addresses to 6 failed ssh attempts in 30 seconds, to reduce the risk of brute force password attempts. If your ssh port is 23490, this looks like
 ```
 sudo ufw limit 23490/tcp comment 'my x-treeeeeeme ssh port rate limit'
 ```
@@ -176,7 +189,4 @@ To check the status,
 ```
 sudo ufw status
 ```
-If it's inactive, you may need to start ufw (be careful!)
-```
-sudo ufw enable
-```
+
