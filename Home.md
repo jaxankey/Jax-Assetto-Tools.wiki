@@ -115,6 +115,7 @@ More to come...
 Below are some extra steps I took to lock things down a little bit.
 
 ## Forbid Root Access
+It's apparently dangerous to allow root users to log in, and is much safer to have normal users using `sudo` to make system modifications. I believe my Ubuntu server doesn't have a root user that can log in, but just to be safe, we disable it:
 ```
 sudo nano /etc/ssh/sshd_config
 ```
@@ -128,7 +129,7 @@ systemctl restart sshd
 ```
 
 ## Change the SSH Port
-First make sure you open the port on any firewalls or else you will not be able to access the new port. For AWS, this is done via the web interface in the `Security` tab of your instance. To change the SSH port, again edit the `sshd_config` file:
+Anyone trying to attack SSH will try port 22 first, so we may as well change it to something random. _**Be sure to open this port on any firewalls or else you will not be able to access your server!**_ For AWS, this is done via the web interface in the `Security` tab of your instance, and we will also do this in `ufw` below. To change the SSH port, again edit the `sshd_config` file:
 ```
 sudo nano /etc/ssh/sshd_config
 ```
@@ -146,7 +147,7 @@ ssh -p 23490 -i "C:\local\path\to\identity_file.pem" username@blah-blah`
 ```
 
 ## Disable IPV6, Because Why Not
-I don't use IPV6, and it's always better to reduce the "surface" exposed to the internet.
+My server doesn't have an IPV6 address, and it's always better to reduce the "surface" exposed to the internet.
 ```
 sudo nano /etc/sysctl.conf
 ```
@@ -167,8 +168,9 @@ cat /proc/sys/net/ipv6/conf/all/disable_ipv6
 ```
 which should return a 1.
 
+
 ## Enable Firewall and Limit SSH Attempts
-To enable the "Uncomplicated Firewall" (UFW),
+For me, AWS already provided some kind of firewall external to my system. However, this does not do anything to prevent "brute force" attacks trying to guess my key and get lucky. Since I use key files, this step may ultimately not be necessary, but it will at least blacklist people who keep uselessly slamming into the SSH port. To enable the "Uncomplicated Firewall" (UFW),
 ```
 sudo ufw enable
 ```
