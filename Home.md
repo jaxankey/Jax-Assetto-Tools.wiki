@@ -193,3 +193,11 @@ sudo ufw status
 ```
 Make sure this is right, or you're gonna get locked out of your instance! :)
 
+# ACSM Premium (notes to me)
+To avoid launch warnings:
+```
+sudo sysctl -w net.core.wmem_default=2000000
+sudo sysctl -w net.core.wmem_max=2000000
+sudo sysctl -w net.core.rmem_default=2000000
+sudo sysctl -w net.core.rmem_max=2000000
+```
