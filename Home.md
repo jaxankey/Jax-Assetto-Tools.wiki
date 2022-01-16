@@ -40,7 +40,7 @@ username@blah-blah:~/steam$ ./steamcmd.sh +@sSteamCmdForcePlatformType windows
 ```
 and install the AC server:
 ```console
-Steam> login <username>;
+Steam> login <username>
 Steam> passwd
 Steam> enter security code sent to you registration email of your steam account 
 Steam> force_install_dir ./assetto
