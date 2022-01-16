@@ -82,9 +82,14 @@ I've used several server managers, and they're all clunky. All my server setting
 ![alt text](https://raw.githubusercontent.com/jaxankey/Jax-Assetto-Tools/main/screenshots/uploader.png)
 
 * Python installation & libraries
-* Relies on 7-zip: Windows needs a path
+* Relies on 7-zip on home machine and server: Windows needs a path
 
-
+7-zip on ubuntu
+```
+sudo apt update
+sudo apt install p7zip-full
+```
+(may need to add universe with `sudo apt-add-repository universe`)
 
 ## Discord Monitor
 
