@@ -92,7 +92,10 @@ sudo apt install p7zip-full
 (may need to add universe with `sudo apt-add-repository universe`)
 
 ## Discord Monitor
-
+```
+sudo apt install pip
+pip install discord
+```
 
 
 ## Google Signup Sheet
