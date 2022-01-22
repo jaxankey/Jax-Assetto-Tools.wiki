@@ -73,7 +73,7 @@ pkill acServer
 
 
 
-# Other Tools
+# Other Tools (incomplete; library still evolving fast!)
 
 ## Uploader
 
