@@ -207,3 +207,8 @@ sudo sysctl -w net.core.wmem_max=2000000
 sudo sysctl -w net.core.rmem_default=2000000
 sudo sysctl -w net.core.rmem_max=2000000
 ```
+
+# Ramnode and CentOS 8 (notes to me)
+
+ * CentOS 8 Netinstall: 
+   1. Network & Hostname, turn on ethernet
