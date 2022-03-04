@@ -211,4 +211,7 @@ sudo sysctl -w net.core.rmem_max=2000000
 # Ramnode and CentOS 8 (notes to me)
 
  * CentOS 8 Netinstall: 
-   1. Network & Hostname, turn on ethernet
+   1. Network & Hostname, turn on ethernet, optionally configure DNS
+   2. Software sources -> http://mirror.centos.org/centos/8/os/x86_64
+   3. Software selection -> minimal install
+   4. Installation destination -> select only disk
