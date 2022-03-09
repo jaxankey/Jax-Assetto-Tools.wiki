@@ -244,6 +244,10 @@ and make sure the `ChallengeResponseAuthentication` line looks like
 ```
 ChallengeResponseAuthentication no
 ```
+It is also a good idea to disable root login over ssh by making sure the `PermitRootLogin` line looks like
+```
+PermitRootLogin no
+```
 Then restart the ssh server with
 ```
 systemctl restart ssh
