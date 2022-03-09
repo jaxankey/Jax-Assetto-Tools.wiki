@@ -208,10 +208,20 @@ sudo sysctl -w net.core.rmem_default=2000000
 sudo sysctl -w net.core.rmem_max=2000000
 ```
 
-# Ramnode and CentOS 8 (notes to me)
+# Ramnode Ubuntu 20.04 (notes to me)
 
- * CentOS 8 Netinstall: 
-   1. Network & Hostname, turn on ethernet, optionally configure DNS
-   2. Software sources -> http://mirror.centos.org/centos/8
-   3. Software selection -> minimal install
-   4. Installation destination -> select only disk
+Through the web interface:
+* Create a new key, copy the private garbage and paste it into a local text file `yourkeyname.pem`.
+* Create a new instance using Ubuntu Server 20.04 Cloud as the image. This is a "modern" way to create a semi-minimal instance very quickly. The one extra process is `/usr/sbin/qemu-ga`, which will, when you (manually) take a snapshot, freeze the file system so the snapshot is accurate. It does some other helpful stuff I think, but isn't a heavy load. 
+
+Login with your key file, e.g.:
+```
+ssh -p 22 -i "C:\path\to\yourkeyname.pem" root@107.191.98.236
+```
+I make a script for this (a `login.bat` text file in windows, with the above pasted in, or shell script in linux).
+
+Once logged in:
+```
+apt purge snapd
+```
+`.ssh/authorized_keys` with one public key per line
