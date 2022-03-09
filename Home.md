@@ -210,37 +210,56 @@ sudo sysctl -w net.core.rmem_max=2000000
 
 # Ramnode Ubuntu 20.04 (notes to me)
 
-Through the web interface:
-* Create a new key, copy the private garbage and paste it into a local text file `yourkeyname.pem`.
-* Create a new instance using Ubuntu Server 20.04 Cloud as the image. This is a "modern" way to create a semi-minimal instance very quickly. The one extra process is `/usr/sbin/qemu-ga`, which will, when you (manually) take a snapshot, freeze the file system so the snapshot is accurate. It does some other helpful stuff I think, but isn't a heavy load. 
+## Create an instance with the web interface
+From [cloud.ramnode.com](https://cloud.ramnode.com):
+* Create a new key, copy the private string and paste it into a local text file `yourkeyname.pem`.
+* Create a new instance using Ubuntu Server 20.04 Cloud as the image. The "Cloud" image is "modern" way to create a semi-minimal instance very quickly. The one extra process is `/usr/sbin/qemu-ga`, which will, when you (manually) take a snapshot, freeze the file system so the snapshot is accurate. It does some other helpful stuff I think, but isn't a heavy load. 
 
-Login with your key file, e.g.:
+## Configure the server as root
+
+### 1. Log in
+Login as root with your key file with a command like
 ```
 ssh -p 22 -i "C:\path\to\yourkeyname.pem" root@ip.address.of.your.instance
 ```
-I make a script for this (a `login.bat` text file in windows, with the above pasted in, or shell script in linux).
+where `ip.address.of.your.instance` can be found on the [cloud.ramnode.com](https://cloud.ramnode.com) web interface. Do not log out of this until all the steps below are completed, or you might lock yourself out and have to start over. :)
 
-Once logged in:
+### 2. Remove unnecessary packages
+I like to get rid of unused packages, especially those that have a process running in the background. You can check these out with the command `htop`, but for me I just removed `snap` with
 ```
 apt purge snapd
 ```
-Create user
+
+### 3. Create a user account
+Creating a new user is simplest with
 ```
 adduser yourusername
 ```
-Follow the prompts and use a strong password. This will create the user folder `/home/yourusername`. In this folder, create the file `.ssh/authorized_keys`, and add all public keys you wish to allow to log in without a password, one public key per line, so for example `ssh-rsa BUNCHOFRANDOMCHARACTERS...` might be on one line. Lines starting with `#` and empty lines are ignored. You can copy ready-to-paste public keys from the [cloud.ramnode.com](https://cloud.ramnode.com) web interface. Test that the login works with
+Follow the prompts and use a strong password. This will create the user folder `/home/yourusername`. 
+
+### 4. Authorize key login over ssh
+
+In the user folder, create the `authorized_keys` file with
+```
+nano /home/yourusername/.ssh/authorized_keys
+```
+and add one public key (e.g. `ssh-rsa BUNCHOFRANDOMCHARACTERS...`) per line; each of these will be allowed to log in to this account. Lines starting with `#` and empty lines are ignored. You can copy public keys from the [cloud.ramnode.com](https://cloud.ramnode.com) web interface. Save the file (`ctrl`+`s` and `ctrl`+`x`) and, using a separate terminal, test that the login works with
 ```
 ssh -p 22 -i "C:\path\to\yourkeyname.pem" yourusername@ip.address.of.your.instance
 ```
-If it does not ask you for a password, it is working, and you should disable ssh password authentication to avoid brute force attacks:
+If it does not ask you for a password, it is working. 
+
+###5. Disable ssh password authentication
+
+It's then a good idea to disable ssh password authentication to avoid brute force attacks by editing `/etc/ssh/sshd_config` with
 ```
 nano /etc/ssh/sshd_config
 ```
-to edit the file, make sure the `PasswordAuthentication` line looks like
+making sure the `PasswordAuthentication` line looks like
 ```
 PasswordAuthentication no
 ```
-and make sure the `ChallengeResponseAuthentication` line looks like
+and the `ChallengeResponseAuthentication` line looks like
 ```
 ChallengeResponseAuthentication no
 ```
@@ -248,16 +267,19 @@ It is also a good idea to disable root login over ssh by making sure the `Permit
 ```
 PermitRootLogin no
 ```
-Then restart the ssh server with
+Save (`ctrl`+`s` and `ctrl`+`x`) and restart the ssh server with
 ```
 systemctl restart ssh
 ```
+
+### 6. Password-free sudo
+
 If you want users with `sudo` privileges to not need to enter their password when using `sudo`, edit the configuration file with
 ```
 visudo
 ```
-and make the `%sudo` line look like this:
+and make the `%sudo` line look like
 ```
 %sudo ALL=(ALL) NOPASSWD:ALL
 ```
-Save the file with `ctrl-s`-`ctrl-x`.
+Save (`ctrl`+`s` and `ctrl`+`x`) and test with the user ssh session.
