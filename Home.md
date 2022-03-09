@@ -283,3 +283,7 @@ and make the `%sudo` line look like
 %sudo ALL=(ALL) NOPASSWD:ALL
 ```
 Save (`ctrl`+`s` and `ctrl`+`x`) and test with the user ssh session.
+
+### 7. Dynamic DNS
+
+If you get tired of manually typing your server IP or are worried that the IP address may change from time to time, you can use a Dynamic DNS service, such as [Duck DNS](https://duckdns.org) to give you a "constant" web address, such as `myfancyservername.duckdns.org`. The DuckDNS site has easy instructions for setting this up on a linux server.
