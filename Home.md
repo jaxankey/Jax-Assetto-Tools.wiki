@@ -224,13 +224,11 @@ Once logged in:
 ```
 apt purge snapd
 ```
-
 Create user
 ```
-
+adduser yourusername
 ```
-
-In the user folder, create the file `.ssh/authorized_keys`, and add all public keys you wish to allow to log in without a password with one public key per line, so for example `ssh-rsa BUNCHOFRANDOMCHARACTERS...` might be on one line. Lines starting with `#` and empty lines are ignored. You can copy public keys from the `cloud.ramnode.com` site. Test that the login works with
+Follow the prompts and use a strong password. This will create the user folder `/home/yourusername`. In this folder, create the file `.ssh/authorized_keys`, and add all public keys you wish to allow to log in without a password, one public key per line, so for example `ssh-rsa BUNCHOFRANDOMCHARACTERS...` might be on one line. Lines starting with `#` and empty lines are ignored. You can copy ready-to-paste public keys from the [cloud.ramnode.com](https://cloud.ramnode.com) web interface. Test that the login works with
 ```
 ssh -p 22 -i "C:\path\to\yourkeyname.pem" yourusername@ip.address.of.your.instance
 ```
@@ -250,3 +248,12 @@ Then restart the ssh server with
 ```
 systemctl restart ssh
 ```
+If you want users with `sudo` privileges to not need to enter their password when using `sudo`, edit the configuration file with
+```
+visudo
+```
+and make the `%sudo` line look like this:
+```
+%sudo ALL=(ALL) NOPASSWD:ALL
+```
+Save the file with `ctrl-s`-`ctrl-x`.
