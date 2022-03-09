@@ -216,7 +216,7 @@ Through the web interface:
 
 Login with your key file, e.g.:
 ```
-ssh -p 22 -i "C:\path\to\yourkeyname.pem" root@107.191.98.236
+ssh -p 22 -i "C:\path\to\yourkeyname.pem" root@ip.address.of.your.instance
 ```
 I make a script for this (a `login.bat` text file in windows, with the above pasted in, or shell script in linux).
 
@@ -224,4 +224,29 @@ Once logged in:
 ```
 apt purge snapd
 ```
-`.ssh/authorized_keys` with one public key per line
+
+Create user
+```
+
+```
+
+In the user folder, create the file `.ssh/authorized_keys`, and add all public keys you wish to allow to log in without a password with one public key per line, so for example `ssh-rsa BUNCHOFRANDOMCHARACTERS...` might be on one line. Lines starting with `#` and empty lines are ignored. You can copy public keys from the `cloud.ramnode.com` site. Test that the login works with
+```
+ssh -p 22 -i "C:\path\to\yourkeyname.pem" yourusername@ip.address.of.your.instance
+```
+If it does not ask you for a password, it is working, and you should disable ssh password authentication to avoid brute force attacks:
+```
+nano /etc/ssh/sshd_config
+```
+to edit the file, make sure the `PasswordAuthentication` line looks like
+```
+PasswordAuthentication no
+```
+and make sure the `ChallengeResponseAuthentication` line looks like
+```
+ChallengeResponseAuthentication no
+```
+Then restart the ssh server with
+```
+systemctl restart ssh
+```
