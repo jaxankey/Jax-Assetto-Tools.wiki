@@ -213,7 +213,7 @@ sudo sysctl -w net.core.rmem_max=2000000
 ## Create an instance with the web interface
 From [cloud.ramnode.com](https://cloud.ramnode.com):
 * Create a new key, copy the private string and paste it into a local text file `yourkeyname.pem`.
-* Create a new instance using Ubuntu Server 20.04 Cloud as the image. The "Cloud" image is "modern" way to create a semi-minimal instance very quickly. The one extra process is `/usr/sbin/qemu-ga`, which will, when you (manually) take a snapshot, freeze the file system so the snapshot is accurate. It does some other helpful stuff I think, but isn't a heavy load. 
+* Create a new instance using Ubuntu Server 20.04 Cloud as the image, including your ssh key. The "Cloud" image is "modern" way to create a semi-minimal instance very quickly. The one extra process is `/usr/sbin/qemu-ga`, which will, when you (manually) take a snapshot, freeze the file system so the snapshot is accurate. It does some other helpful stuff I think, but isn't a heavy load. 
 
 ## Configure the server as root
 
@@ -224,10 +224,15 @@ ssh -p 22 -i "C:\path\to\yourkeyname.pem" root@ip.address.of.your.instance
 ```
 where `ip.address.of.your.instance` can be found on the [cloud.ramnode.com](https://cloud.ramnode.com) web interface. Do not log out of this until all the steps below are completed, or you might lock yourself out and have to start over. :)
 
-### 2. Remove unnecessary packages
+### 2. Remove unnecessary packages and update
 I like to get rid of unused packages, especially those that have a process running in the background. You can check these out with the command `htop`, but for me I just removed `snap` with
 ```
 apt purge snapd
+```
+It's probably a good idea to update everything now, too:
+```
+sudo apt update
+sudo apt upgrade
 ```
 
 ### 3. Create a user account
