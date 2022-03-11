@@ -240,7 +240,10 @@ Creating a new user is simplest with
 ```
 adduser yourusername
 ```
-Follow the prompts and use a strong password. This will create the user folder `/home/yourusername`. 
+Follow the prompts and use a strong password (recommend using [Bitwarden](https://bitwarden.com/)!). This will create the user folder `/home/yourusername`. If you want this user to have `sudo` (i.e., admin) privileges,
+```
+usermod -aG sudo yourusername
+``` 
 
 ### 4. Authorize key login over ssh
 
