@@ -244,6 +244,15 @@ Follow the prompts and use a strong password (recommend using [Bitwarden](https:
 ```
 usermod -aG sudo yourusername
 ``` 
+If you want users with `sudo` privileges to not need to enter their password when using `sudo`, edit the configuration file with
+```
+visudo
+```
+and make the `%sudo` line look like
+```
+%sudo ALL=(ALL) NOPASSWD:ALL
+```
+Save this file with `ctrl`+`s` then `ctrl`+`x` (the menu at the bottom will remind you of this).
 
 ### 4. Authorize key login over ssh
 
@@ -280,18 +289,6 @@ Save (`ctrl`+`s` and `ctrl`+`x`) and restart the ssh server with
 systemctl restart ssh
 ```
 
-### 6. Password-free sudo
+### (Optional) Dynamic DNS
 
-If you want users with `sudo` privileges to not need to enter their password when using `sudo`, edit the configuration file with
-```
-visudo
-```
-and make the `%sudo` line look like
-```
-%sudo ALL=(ALL) NOPASSWD:ALL
-```
-Save (`ctrl`+`s` and `ctrl`+`x`) and test with the user ssh session.
-
-### 7. Dynamic DNS
-
-If you get tired of manually typing your server IP or are worried that the IP address may change from time to time, you can use a Dynamic DNS service, such as [Duck DNS](https://duckdns.org) to give you a "constant" web address, such as `myfancyservername.duckdns.org`. The DuckDNS site has easy instructions for setting this up on a linux server.
+If you get tired of manually typing your server IP or are worried that the IP address may change from time to time, you can use a Dynamic DNS service, such as [Duck DNS](https://duckdns.org) to give you a "persistent" web address, such as `myfancyservername.duckdns.org`. The DuckDNS site has easy instructions for setting this up on a linux server.
