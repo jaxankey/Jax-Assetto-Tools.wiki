@@ -225,9 +225,9 @@ ssh -p 22 -i "C:\path\to\yourkeyname.pem" root@ip.address.of.your.instance
 where `ip.address.of.your.instance` can be found on the [cloud.ramnode.com](https://cloud.ramnode.com) web interface. Do not log out of this until all the steps below are completed, or you might lock yourself out and have to start over. :)
 
 ### 2. Remove unnecessary packages and update
-I like to get rid of unused packages, especially those that have a process running in the background. You can check these out with the command `htop`, but for me I just removed `snap` with
+I like to get rid of unused packages, especially those that have a process running in the background. You can check these out with the command `htop`. I'll update the command below as I remove packages:
 ```
-apt purge snapd
+apt purge snapd cloud-init
 ```
 It's probably a good idea to update everything now, too:
 ```
