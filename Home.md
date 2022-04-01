@@ -207,6 +207,10 @@ sudo sysctl -w net.core.wmem_max=2000000
 sudo sysctl -w net.core.rmem_default=2000000
 sudo sysctl -w net.core.rmem_max=2000000
 ```
+Server options:
+ * Enable content manager wrapper for monitor to know who is online.
+ * Enable start event on reboot for uploader.
+ * Seems to need a full restart after uploader (in addition to uploader's restart) or provides false information.
 
 # Ramnode Ubuntu 20.04 (notes to me)
 
