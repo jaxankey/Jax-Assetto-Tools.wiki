@@ -18,25 +18,18 @@ In principle, the rest of this document will work with any Ubuntu- or Debian-bas
 
 Once we have a remote Ubuntu server with `ssh` access via an identity file, we can login with a command like `ssh -i "C:\local\path\to\identity_file.pem" username@blah-blah` (AWS provides this command via the "Connect" button associated with your instance, under "SSH Client"). To get a nice version of `ssh` on a Windows machine, I recommend [Cygwin](https://cygwin.com/): run the installer, and make sure to include the latest `OpenSSH` package; then the Windows console will have these command. Note this comes with `scp`, which allows for uploading over `ssh` connections (used by the content uploader!), but for simple file transfers you can also use something like [FileZilla](https://filezilla-project.org/), connecting via "SFTP" with the same identity file.
 
-Once we are logged in via `ssh`, we can install the Assetto Corsa server. First we need to make sure we have a few libraries installed:
+Once we are logged in via `ssh`, we can install the Assetto Corsa server using `steamcmd`, which is available in the "multiverse" respositories. To install `steamcmd`:
 
 ```console
-username@blah-blah:~$ sudo apt-get install lib32gcc1 zlib1g
-```
-
-For me, zlib1g was already installed. Next we install Steam (I installed to the home directory `~`, i.e., `/home/ubuntu`):
-
-```console
-username@blah-blah:~$ mkdir ~/steam
-username@blah-blah:~$ cd ~/steam
-username@blah-blah:~/steam$ wget http://media.steampowered.com/client/steamcmd_linux.tar.gz
-username@blah-blah:~/steam$ tar -xvf steamcmd_linux.tar.gz 
-username@blah-blah:~/steam$ rm steamcmd_linux.tar.gz
+username@blah-blah:~$ sudo add-apt-repository multiverse
+username@blah-blah:~$ sudo dpkg --add-architecture i386
+username@blah-blah:~$ sudo apt update
+username@blah-blah:~$ sudo apt install lib32gcc-s1 steamcmd 
 ```
 
 Then open the steam console with 
 ```console
-username@blah-blah:~/steam$ ./steamcmd.sh +@sSteamCmdForcePlatformType windows
+username@blah-blah:~/steam$ steamcmd +@sSteamCmdForcePlatformType windows
 ```
 and install the AC server:
 ```console
