@@ -39,6 +39,8 @@ Steam> app_update 302550
 Steam> exit
 ```
 
+Note I have occasionally had trouble launching `steamcmd` on an Ubuntu instance with 512 MB RAM, likely because I had too many other things running at the same time. If you find it is killing for no obvious reason, try rebooting your instance and ensure you have the bare minimum system running before trying again. Don't worry, though; once you have the AC server installed, you don't need this any more.
+
 Next, we check the directory `~/steam/assetto/cfg/` (e.g. by typing `ls ~/steam/assetto/cfg`) for configuration files. We can view / edit the `server_cfg.ini` file with `nano ~/steam/assetto/cfg/server_cfg.ini` (or use relative paths). To get the server running, I recommend only changing the variable `NAME` to something that will be easy to find in the Kunos list. Also look for and note the values of `UDP_PORT`, `TCP_PORT`, and `HTTP_PORT`, so you know what ports you need to open. On my AWS server, I ended up opening firewall ports `TCP/UDP 9600` and `TCP 8081` using the web interface (instance page -> "Security" -> link below "Security Groups" -> "Edit Inbound Rules"), but you can also use a tool like `ufw` or something fancier to configure your firewall. If you're running a home server, also make sure any routers etc are forwarding these ports to the right computer.
 
 Finally, change to the assetto directory, and start the server:
