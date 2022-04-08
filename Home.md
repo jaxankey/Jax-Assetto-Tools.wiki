@@ -108,6 +108,11 @@ sudo dpkg-reconfigure tzdata
 sudo service cron restart
 timedatectl
 ```
+Then edit your crontab with `crontab -e` and add lines like these to send warnings about upcoming races etc:
+```
+30 19 * * SUN /home/assetto/ac-weekly/jax-assetto-tools/helpers/discord-send.py /home/assetto/ac-weekly/discord-messages/qual-1-hour.ini
+30 20 * * SUN /home/assetto/ac-weekly/jax-assetto-tools/helpers/discord-send.py /home/assetto/ac-weekly/discord-messages/qual-open.ini
+```
 More to come...
 
 
