@@ -232,19 +232,21 @@ where `ip.address.of.your.instance` can be found on the [cloud.ramnode.com](http
 I like to get rid of unused packages, especially those that have a process running in the background. You can check these out with the command `htop`. I'll update the command below as I remove packages:
 ```
 apt purge snapd cloud-init
+apt autoremove
 ```
 It's probably a good idea to update everything now, too:
 ```
 sudo apt update
 sudo apt upgrade
 ```
+I left the existing config files when asked (twice).
 
 ### 3. Create a user account
 Creating a new user is simplest with
 ```
 adduser yourusername
 ```
-Follow the prompts and use a strong password (recommend using [Bitwarden](https://bitwarden.com/)!). This will create the user folder `/home/yourusername`. If you want this user to have `sudo` (i.e., admin) privileges,
+Follow the prompts and use a strong password (recommend using [Bitwarden](https://bitwarden.com/)!), though we will eventually disable this. This will create the user folder `/home/yourusername`. If you want this user to have `sudo` (i.e., admin) privileges,
 ```
 usermod -aG sudo yourusername
 ``` 
@@ -262,9 +264,10 @@ Save this file with `ctrl`+`s` then `ctrl`+`x` (the menu at the bottom will remi
 
 In the user folder, create the `authorized_keys` file with
 ```
+mkdir /home/yourusername/.ssh
 nano /home/yourusername/.ssh/authorized_keys
 ```
-and add one public key (e.g. `ssh-rsa BUNCHOFRANDOMCHARACTERS...`) per line; each of these will be allowed to log in to this account. Lines starting with `#` and empty lines are ignored. You can copy public keys from the [cloud.ramnode.com](https://cloud.ramnode.com) web interface. Save the file (`ctrl`+`s` and `ctrl`+`x`) and, using a separate terminal, test that the login works with
+and add one _**public**_ key (e.g. `ssh-rsa BUNCHOFRANDOMCHARACTERS...`) per line; each of these will be allowed to log in to this account. Lines starting with `#` and empty lines are ignored. You can copy public keys from the [cloud.ramnode.com](https://cloud.ramnode.com) web interface. Save the file (`ctrl`+`s` and `ctrl`+`x`) and, using a separate terminal, test that the login works with
 ```
 ssh -p 22 -i "C:\path\to\yourkeyname.pem" yourusername@ip.address.of.your.instance
 ```
@@ -274,7 +277,7 @@ If it does not ask you for a password, it is working.
 
 It's then a good idea to disable ssh password authentication to avoid brute force attacks by editing `/etc/ssh/sshd_config` with
 ```
-nano /etc/ssh/sshd_config
+sudo nano /etc/ssh/sshd_config
 ```
 making sure the `PasswordAuthentication` line looks like
 ```
@@ -290,7 +293,7 @@ PermitRootLogin no
 ```
 Save (`ctrl`+`s` and `ctrl`+`x`) and restart the ssh server with
 ```
-systemctl restart ssh
+sudo systemctl restart ssh
 ```
 
 ### (Optional) Dynamic DNS
