@@ -312,7 +312,7 @@ sudo ufw allow 8772/tcp comment 'server manager default web interface'
 sudo ufw allow 8081/tcp comment 'Assetto default http info port'
 sudo ufw allow 9600 comment 'Assetto default data ports (tcp/udp)'
 ```
-
+Note limiting the ssh port caused me some problems executing scripts in quick succession with the uploader.
 
 ### (Optional) Dynamic DNS
 
