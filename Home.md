@@ -296,6 +296,24 @@ Save (`ctrl`+`s` and `ctrl`+`x`) and restart the ssh server with
 sudo systemctl restart ssh
 ```
 
+### Enable Firewall
+
+It's a good idea to only allow traffic on ports you use, to reduce the chances of a successful attack. I use "Uncomplicated Firewall" (`ufw`) for this, first allowing the precious, precious `ssh` port:
+```
+sudo ufw allow 22/tcp comment 'ssh'
+```
+Then I enable the firewall with
+```
+sudo ufw enable
+```
+After this, I verify the right port is open with `sudo ufw status`, then, _leaving the existing connection open_, I try to log in on a second terminal, to make sure I can still connect. THEN I add the other rules for the AC server, e.g.
+```
+sudo ufw allow 8772/tcp comment 'server manager default web interface'
+sudo ufw allow 8081/tcp comment 'Assetto default http info port'
+sudo ufw allow 9600 comment 'Assetto default data ports (tcp/udp)'
+```
+
+
 ### (Optional) Dynamic DNS
 
 If you get tired of manually typing your server IP or are worried that the IP address may change from time to time, you can use a Dynamic DNS service, such as [Duck DNS](https://duckdns.org) to give you a "persistent" web address, such as `myfancyservername.duckdns.org`. The DuckDNS site has easy instructions for setting this up on a linux server.
