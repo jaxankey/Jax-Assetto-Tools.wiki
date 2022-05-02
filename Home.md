@@ -213,6 +213,7 @@ Server options:
  * Seems to need a full restart after uploader (in addition to uploader's restart) or provides false information.
 
 # Ramnode Ubuntu 20.04 (notes to me)
+* It's possible Ramnode oversells the CPU, RAM, or SSD a bit too much, or doesn't have a strong enough / uncluttered uplink. We see a few race-wide glitches per race, usually.
 
 ## Create an instance with the web interface
 From [cloud.ramnode.com](https://cloud.ramnode.com):
