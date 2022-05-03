@@ -89,7 +89,7 @@ sudo apt install p7zip-full
 ## Discord Monitor
 ```
 sudo apt install pip
-pip install discord
+pip install discord python-dateutil
 ```
 
 
