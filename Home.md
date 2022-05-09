@@ -212,44 +212,43 @@ Server options:
  * Enable start event on reboot for uploader.
  * Seems to need a full restart after uploader (in addition to uploader's restart) or provides false information.
 
-# Ramnode Ubuntu 20.04 (notes to me)
-* It's possible Ramnode oversells the CPU, RAM, or SSD a bit too much, or doesn't have a strong enough / uncluttered uplink. We see a few race-wide glitches per race, usually.
+# OVH Ubuntu 20.04 (notes to me)
+We're now trying OVH with 2 CPU cores, on recommendation of THRacing.de. Notes to self:
+ * It takes awhile for the order to go through, and your SSH credentials (admin username and password) are emailed to you (!), so get on that fast! 
 
-## Create an instance with the web interface
-From [cloud.ramnode.com](https://cloud.ramnode.com):
-* Create a new key, copy the private string and paste it into a local text file `yourkeyname.pem`.
-* Create a new instance using Ubuntu Server 20.04 Cloud as the image, including your ssh key. The "Cloud" image is "modern" way to create a semi-minimal instance very quickly. The one extra process is `/usr/sbin/qemu-ga`, which will, when you (manually) take a snapshot, freeze the file system so the snapshot is accurate. It does some other helpful stuff I think, but isn't a heavy load. 
+### 1. Change your admin password!
 
-## Configure the server as root
+Using the email from OVH, log in to your instance.
+```
+ssh username@vps-blah-blah.vps.ovh.ca
+```
+Immediately change your password to something strong (use a password manager like [Bitwarden](https://bitwarden.com) with
+```
+passwd
+```
+Follow prompts to change password. Without logging out of the current `ssh` session, log in with another `ssh` session to make sure the new password works!
 
-### 1. Log in
-Login as root with your key file with a command like
+### 2. Remove needless packages & update system
+I only removed snapd with
 ```
-ssh -p 22 -i "C:\path\to\yourkeyname.pem" root@ip.address.of.your.instance
+sudo apt purge snapd
+sudo apt autoremove
 ```
-where `ip.address.of.your.instance` can be found on the [cloud.ramnode.com](https://cloud.ramnode.com) web interface. Do not log out of this until all the steps below are completed, or you might lock yourself out and have to start over. :)
-
-### 2. Remove unnecessary packages and update
-I like to get rid of unused packages, especially those that have a process running in the background. You can check these out with the command `htop`. I'll update the command below as I remove packages:
-```
-apt purge snapd cloud-init
-apt autoremove
-```
-It's probably a good idea to update everything now, too:
+then updated everything with
 ```
 sudo apt update
 sudo apt upgrade
 ```
-I left the existing config files when asked (twice).
+I leave the existing config files when asked.
 
 ### 3. Create a user account
 Creating a new user is simplest with
 ```
-adduser yourusername
+sudo adduser yourusername
 ```
 Follow the prompts and use a strong password (recommend using [Bitwarden](https://bitwarden.com/)!), though we will eventually disable this. This will create the user folder `/home/yourusername`. If you want this user to have `sudo` (i.e., admin) privileges,
 ```
-usermod -aG sudo yourusername
+sudo usermod -aG sudo yourusername
 ``` 
 If you want users with `sudo` privileges to not need to enter their password when using `sudo`, edit the configuration file with
 ```
@@ -263,18 +262,28 @@ Save this file with `ctrl`+`s` then `ctrl`+`x` (the menu at the bottom will remi
 
 ### 4. Authorize key login over ssh
 
-In the user folder, create the `authorized_keys` file with
+If you don't already have a public and private key file pair representing "you" over ssh, you will have to generate these on your local machine and keep them in a very safe place. As of 2022, people recommend `ssh-ed25519`, which can be generated with
+
+```
+(add later)
+```
+
+Once you have a key pair on your local machine, create an `authorized_keys` file with
+
 ```
 mkdir /home/yourusername/.ssh
 nano /home/yourusername/.ssh/authorized_keys
 ```
-and add one _**public**_ key (e.g. `ssh-rsa BUNCHOFRANDOMCHARACTERS...`) per line; each of these will be allowed to log in to this account. Lines starting with `#` and empty lines are ignored. You can copy public keys from the [cloud.ramnode.com](https://cloud.ramnode.com) web interface. Save the file (`ctrl`+`s` and `ctrl`+`x`) and, using a separate terminal, test that the login works with
+
+for each user (including the admin; you can switch users with `su yourusername` and switch back with `exit`), and add one _**public**_ key (e.g. `ssh-rsa BUNCHOFRANDOMCHARACTERS...`) per line; each corresponding user will be allowed to log in without a password, which is a bit more secure. Lines starting with `#` and empty lines are ignored, so the file can be organized and commented. Make sure to test that the login works with
+
 ```
-ssh -p 22 -i "C:\path\to\yourkeyname.pem" yourusername@ip.address.of.your.instance
+ssh -p 22 -i "C:\path\to\yourprivatekeyfile" yourusername@address.of.your.instance
 ```
+
 If it does not ask you for a password, it is working. 
 
-###5. Disable ssh password authentication
+### 5. Disable ssh password authentication
 
 It's then a good idea to disable ssh password authentication to avoid brute force attacks by editing `/etc/ssh/sshd_config` with
 ```
