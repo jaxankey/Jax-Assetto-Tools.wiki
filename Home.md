@@ -228,7 +228,7 @@ passwd
 ```
 Follow prompts to change password. Without logging out of the current `ssh` session, log in with another `ssh` session to make sure the new password works!
 
-### 2. Remove needless packages & update system
+### 2. Remove needless packages, update system, install needed packages
 I only removed snapd with
 ```
 sudo apt purge snapd
@@ -238,6 +238,10 @@ then updated everything with
 ```
 sudo apt update
 sudo apt upgrade
+```
+and installed 7-zip
+```
+sudo apt install p7zip-full
 ```
 I leave the existing config files when asked.
 
