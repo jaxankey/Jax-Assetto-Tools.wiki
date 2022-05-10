@@ -241,7 +241,7 @@ sudo apt upgrade
 and installed 7-zip, python3-pip, and required python packages
 ```
 sudo apt install p7zip-full python3-pip
-sudo pip install discord dateutil
+sudo pip install discord python-dateutil
 ```
 I leave the existing config files when asked.
 
