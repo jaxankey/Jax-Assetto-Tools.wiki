@@ -213,8 +213,7 @@ Server options:
  * Seems to need a full restart after uploader (in addition to uploader's restart) or provides false information.
 
 # OVH Ubuntu 20.04 (notes to me)
-We're now trying OVH with 2 CPU cores, on recommendation of THRacing.de. Notes to self:
- * It takes awhile for the order to go through, and your SSH credentials (admin username and password) are emailed to you (!), so get on that fast! 
+We're now trying OVH with 2 CPU cores, on recommendation of THRacing.de. Note it takes awhile for the order to go through, and your SSH credentials (admin username and password) are emailed to you (!), so get on that fast! 
 
 ### 1. Change your admin password!
 
@@ -239,9 +238,10 @@ then updated everything with
 sudo apt update
 sudo apt upgrade
 ```
-and installed 7-zip
+and installed 7-zip, python3-pip, and required python packages
 ```
-sudo apt install p7zip-full
+sudo apt install p7zip-full python3-pip
+sudo pip install discord dateutil
 ```
 I leave the existing config files when asked.
 
