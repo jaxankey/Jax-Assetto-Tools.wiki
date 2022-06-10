@@ -264,7 +264,14 @@ Finally, start server manager with
 ```
 ./server-manager
 ```
-You should see a bunch of messages, and hopefully no errors or warnings. To test it, go to `http://your-server-address:8772`, and login with the default / temporary admin credentials:
+You should see a bunch of messages, and hopefully no errors or warnings. On some VPS's (e.g., AWS), I get warning about memory that can be avoided by running these commands once (as a user with `sudo` privileges):
+```
+sudo sysctl -w net.core.wmem_default=2000000
+sudo sysctl -w net.core.wmem_max=2000000
+sudo sysctl -w net.core.rmem_default=2000000
+sudo sysctl -w net.core.rmem_max=2000000
+```
+To test it, go to `http://your-server-address:8772`, and login with the default / temporary admin credentials:
 ```
 Username: admin
 Password: servermanager
@@ -279,22 +286,6 @@ nohup ./server-manager > /path/to/where/you/want/the/log/files/server-manager.lo
 ```
 
 At this point you're good to go. Set up a race and go race! The tools below will help you upload content and monitor the server through Discord.
-
-
-
-
-
-Installing this amounts to extracting their zip archive on the remote server, editing `config.yml`, and then executing the `server-manager` command. You can then log in with your browser (by default at `http://your.server.address:8772) to manage things from there. It's good to launch it from an `ssh` session to see if there are any errors, and then you can launch it in a way that it persists with commands like
-
-
-
-On some VPS's (e.g., AWS), I get warning about memory that can be avoided by running these commands once
-```
-sudo sysctl -w net.core.wmem_default=2000000
-sudo sysctl -w net.core.wmem_max=2000000
-sudo sysctl -w net.core.rmem_default=2000000
-sudo sysctl -w net.core.rmem_max=2000000
-```
 
 
 
