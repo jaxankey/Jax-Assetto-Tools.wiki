@@ -212,7 +212,7 @@ Server options:
  * Enable start event on reboot for uploader.
  * Seems to need a full restart after uploader (in addition to uploader's restart) or provides false information.
 
-# OVH Ubuntu 22.04 (notes to me)
+# Setting up a new VPS on OVHcloud
 We're now trying OVH with 2 CPU cores, on recommendation of THRacing.de. Seems to be very solid. Note it takes awhile for the order to go through, and your SSH credentials (admin username and password) are emailed to you, which is a bad idea, since email cannot be trusted to be secure. Instead, I highly recommend the following approach, as it is actually no more work than using the emailed credentials and then changing them later.
 
 ### 1. Install `ssh`
