@@ -94,7 +94,7 @@ If it does not ask you for a password, it is working.
 It is a good idea to disable ssh password authentication (to avoid brute force attacks) by editing `/etc/ssh/sshd_config` with
 ```console
 sudo nano /etc/ssh/sshd_config
-```console
+```
 making sure the `PasswordAuthentication` line looks like
 ```console
 PasswordAuthentication no
