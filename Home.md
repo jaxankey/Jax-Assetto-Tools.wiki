@@ -139,9 +139,7 @@ If you get tired of manually typing your server IP or are worried that the IP ad
 
 # Setting up a Vanilla Assetto Server on Ubuntu
 
-Once we have a remote Ubuntu server with `ssh` access via an identity file, we can login with a command like `ssh -i "C:\local\path\to\identity_file.pem" username@blah-blah` (AWS provides this command via the "Connect" button associated with your instance, under "SSH Client"). To get a nice version of `ssh` on a Windows machine, I recommend [Cygwin](https://cygwin.com/): run the installer, and make sure to include the latest `OpenSSH` package; then the Windows console will have these command. Note this comes with `scp`, which allows for uploading over `ssh` connections (used by the content uploader!), but for simple file transfers you can also use something like [FileZilla](https://filezilla-project.org/), connecting via "SFTP" with the same identity file.
-
-Once we are logged in via `ssh`, we can install the Assetto Corsa server using `steamcmd`, which is available in the "multiverse" respositories. To install `steamcmd`:
+Once we have a remote Ubuntu server and have logged in with `ssh`, we can install the Assetto Corsa server using `steamcmd`, which is available in the "multiverse" respositories. To install `steamcmd`:
 
 ```console
 username@blah-blah:~$ sudo add-apt-repository multiverse
@@ -162,7 +160,7 @@ Steam> app_update 302550
 Steam> exit
 ```
 
-Note I have occasionally had trouble launching `steamcmd` on an Ubuntu instance with 512 MB RAM, likely because I had too many other things running at the same time. If you find it is killing for no obvious reason, try rebooting your instance and ensure you have the bare minimum system running before trying again. Don't worry, though; once you have the AC server installed, you don't need this any more.
+Note I have had trouble launching `steamcmd` on an Ubuntu instance with 512 MB RAM, likely because I had too many other things running at the same time. If you find it is killing for no obvious reason, try rebooting your instance and ensure you have the bare minimum system running before trying again. Don't worry, though; once you have the AC server installed, you don't need this any more.
 
 Next, we check the directory `~/steam/assetto/cfg/` (e.g. by typing `ls ~/steam/assetto/cfg`) for configuration files. We can view / edit the `server_cfg.ini` file with `nano ~/steam/assetto/cfg/server_cfg.ini` (or use relative paths). To get the server running, I recommend only changing the variable `NAME` to something that will be easy to find in the Kunos list. Also look for and note the values of `UDP_PORT`, `TCP_PORT`, and `HTTP_PORT`, so you know what ports you need to open. On my AWS server, I ended up opening firewall ports `TCP/UDP 9600` and `TCP 8081` using the web interface (instance page -> "Security" -> link below "Security Groups" -> "Edit Inbound Rules"), but you can also use a tool like `ufw` or something fancier to configure your firewall. If you're running a home server, also make sure any routers etc are forwarding these ports to the right computer.
 
@@ -192,17 +190,24 @@ pkill acServer
 
 
 # Setting up Server Manager Premium on Ubuntu (notes to me)
-To avoid launch warnings:
+
+We now use AC Server Manager Premium, a replacement AC server written by [Emperor Servers](https://emperorservers.com) from the ground up, because it allows a "hybrid" race mode allowing users to register with custom liveries while also leaving empty cars with random liveries for people who didn't register. 
+
+Installing this amounts to extracting their zip archive on the remote server, editing `config.yml`, and then executing the `server-manager` command. You can then log in with your browser (by default at `http://your.server.address:8772) to manage things from there. It's good to launch it from an `ssh` session to see if there are any errors, and then you can launch it in a way that it persists with commands like
+
+```
+cd /path/to/server/manager
+nohup ./server-manager > /path/to/log/directory/server-manager.log &
+```
+
+On some VPS's (e.g., AWS), I get warning about memory that can be avoided by running these commands once
 ```
 sudo sysctl -w net.core.wmem_default=2000000
 sudo sysctl -w net.core.wmem_max=2000000
 sudo sysctl -w net.core.rmem_default=2000000
 sudo sysctl -w net.core.rmem_max=2000000
 ```
-Server options:
- * Enable content manager wrapper for monitor to know who is online.
- * Enable start event on reboot for uploader.
- * Seems to need a full restart after uploader (in addition to uploader's restart) or provides false information.
+
 
 
 
@@ -227,17 +232,14 @@ sudo apt install p7zip-full
 (may need to add universe with `sudo apt-add-repository universe`)
 
 ## Discord Monitor
-```
-sudo apt install pip
-pip install discord python-dateutil
-```
+
+To make the server compatible with monitor, from the Server Manager webpage, go to `Server Options` and make these changes:
+ * Enable content manager wrapper for monitor to know who is online.
 
 
-## Google Signup Sheet
+## (Vanilla) Google Signup Sheet and Race Starter
 
 
-
-## Race Starter
 
 
 
