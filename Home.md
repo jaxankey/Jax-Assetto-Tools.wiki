@@ -300,30 +300,18 @@ pkill acServer
 
 ## Uploader
 
-I've used several server managers, and they're all clunky. All my server settings are the same every week except for the tracks and cars. Also, for pickup races, skins cannot be assigned to drivers, so they may as well just be random. As such, I wrote one that let's me do everything I need in one click. More to come...
+I've used several uploaders, and they're all clunky. My server settings are all the same every week except for the tracks and cars, and I don't want to worry about manually randomizing liveries and getting the number of pitboxes wrong etc. As such, I wrote an uploader that let's me do everything I need in one click. More to come...
 
 ![alt text](https://raw.githubusercontent.com/jaxankey/Jax-Assetto-Tools/main/screenshots/uploader.png)
-
-* Python installation & libraries
-* Relies on 7-zip on home machine and server: Windows needs a path
-
-7-zip on ubuntu
-```
-sudo apt update
-sudo apt install p7zip-full
-```
-(may need to add universe with `sudo apt-add-repository universe`)
 
 ## Discord Monitor
 
 To make the server compatible with monitor, from the Server Manager webpage, go to `Server Options` and make these changes:
  * Enable content manager wrapper for monitor to know who is online.
 
+## (Vanilla) Google Signup Sheet and Automatic Race Starter
 
-## (Vanilla) Google Signup Sheet and Race Starter
-
-
-
+For vanilla AC server, it is possible to have a very simple google spreadsheet that everyone uses to reserve a car, though custom skins are not possible while still allowing unregistered people / latecomers to race. I also have scripts for scraping this signup sheet, populating the config files with the right cars, and then starting the race. This was well-developed and quite efficient, but we switched to Server Manager Premium to get custom liveries and stopped developing this before it was documented. If you want to set this up, let me know at [LoPeN](https://discord.me/LoPeN) and I'll help you out (generating docs as we go).
 
 
 ## Crontab
