@@ -205,7 +205,7 @@ but with the appropriate file name. Next, edit the `config.yml` file with
 nano config.yml
 ```
 The instructions are contained within, but, for reference, here are my settings, with comments explaining my choices
-```
+```YAML
 steam:
   username: myusername # Good to make a separate account so no one takes your credentials
   password: mypassword
@@ -260,16 +260,33 @@ championships:
 lua:
   enabled: false
 ```
+Finally, start server manager with
+```
+./server-manager
+```
+You should see a bunch of messages, and hopefully no errors or warnings. To test it, go to `http://your-server-address:8772`, and login with the default / temporary admin credentials:
+```
+Username: admin
+Password: servermanager
+```
+update your password (following the prompt), and input your name / SteamID (I leave the rest blank). Importantly,  
+ * Choose `Server`->`Server Options`, and make sure `Enable Content Manager Wrapper` is set to `On`. This is used by the monitor.
+ * Choose `Server`->`Accounts`, and click `Enable Public Access` if you want everyone to be able to register and see results, etc, without setting up an account (way easier).
+
+Once you feel confident it is working, you can quit the server manager running in your `ssh` session with `ctrl`-`c`, and then run it in a persistent mode with a command like
+```
+nohup ./server-manager > /path/to/where/you/want/the/log/files/server-manager.log &
+```
+
+At this point you're good to go. Set up a race and go race! The tools below will help you upload content and monitor the server through Discord.
+
 
 
 
 
 Installing this amounts to extracting their zip archive on the remote server, editing `config.yml`, and then executing the `server-manager` command. You can then log in with your browser (by default at `http://your.server.address:8772) to manage things from there. It's good to launch it from an `ssh` session to see if there are any errors, and then you can launch it in a way that it persists with commands like
 
-```
-cd /path/to/server/manager
-nohup ./server-manager > /path/to/log/directory/server-manager.log &
-```
+
 
 On some VPS's (e.g., AWS), I get warning about memory that can be avoided by running these commands once
 ```
