@@ -167,7 +167,7 @@ steam:
 http:
   hostname: 0.0.0.0:8772
   session_key: RANDOMGARBAGELIKE*#09238$377&#)*
-  server_manager_base_URL: http://lopen.duckdns.org:8772
+  server_manager_base_URL: http://myfancyservername.duckdns.org:8772
   session_store_type: cookie
   session_store_path: ""
   tls:
