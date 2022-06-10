@@ -189,9 +189,80 @@ pkill acServer
 
 
 
-# Setting up Server Manager Premium on Ubuntu (notes to me)
+# Setting up Server Manager Premium on Ubuntu
 
-We now use AC Server Manager Premium, a replacement AC server written by [Emperor Servers](https://emperorservers.com) from the ground up, because it allows a "hybrid" race mode allowing users to register with custom liveries while also leaving empty cars with random liveries for people who didn't register. 
+We now use AC Server Manager (ACSM) Premium, a replacement AC server built by [Emperor Servers](https://emperorservers.com) from the ground up. ACSM has a "hybrid" race mode allowing users to register with custom cars / liveries while also leaving empty cars with random liveries for people who didn't register.
+
+## 1. Upload and Unpack
+
+First you need to download the latest ACSM Linux 64-bit binaries as a zip file from [Emperor Servers](https://emperorserver.com). Using `scp` or something like [FileZilla](https://filezilla-project.org/) in SFTP mode (note you will have to manually type in the path to your private key file, because the `Browse` dialog only sees files with extensions), upload the zip file and the `ACSM.license` file into its own folder. Then, in an `ssh` session, navigate to this folder and run a commands like
+```
+7z x your-server-manager-filename.zip
+rm your-server-manager-filename.zip
+```
+but with the appropriate file name. Next, edit the `config.yml` file with
+```
+nano config.yml
+```
+The instructions are contained within, but, for reference, here are my settings, with comments explaining my choices
+```
+steam:
+  username: myusername # Good to make a separate account so no one takes your credentials
+  password: mypassword
+  install_path: assetto # This is where the content will go.
+  force_update: false
+
+http:
+  hostname: 0.0.0.0:8772
+  session_key: RANDOMGARBAGELIKE*#09238$377&#)*
+  server_manager_base_URL: http://lopen.duckdns.org:8772
+  session_store_type: cookie
+  session_store_path: ""
+  tls:
+    enabled: false
+    cert_path: ""
+    key_path: ""
+
+monitoring:
+  enabled: false # Optimizing for server performance during race
+
+store:
+  type: json # Necessary for uploader and monitor to work
+  path: json # Can be anything, but this is the directory where the server stuff goes
+  shared_data_path:
+  scheduled_event_check_loop: 0s # Optimizing for performance
+
+accounts:
+  admin_password_override:
+
+live_map:
+  refresh_interval_ms: 0 # Optimizing for performance
+
+server:
+  enable_admin_check: true
+  audit_logging: false
+  disable_plugins: true
+  performance_mode: false
+  dont_open_browser: true
+  scan_content_folder_for_changes: false # Optimizing for performance
+  results:
+    index_laps: false
+    index_crashes: false
+  plugins:
+    # - executable: /my/cool/plugin/path/run.sh
+    #   arguments: ["--some-opt", "config.json"]
+
+championships:
+  recaptcha:
+    site_key: somegarbagefromgoogle # This uses "v2" recaptcha; see google
+    secret_key: someothergarbagefromgoogle
+
+lua:
+  enabled: false
+```
+
+
+
 
 Installing this amounts to extracting their zip archive on the remote server, editing `config.yml`, and then executing the `server-manager` command. You can then log in with your browser (by default at `http://your.server.address:8772) to manage things from there. It's good to launch it from an `ssh` session to see if there are any errors, and then you can launch it in a way that it persists with commands like
 
