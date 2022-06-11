@@ -145,18 +145,30 @@ If you get tired of manually typing your server IP or are worried that the IP ad
 
 We now use AC Server Manager (ACSM) Premium, a replacement for the "vanilla" AC server built from the ground up by [Emperor Servers](https://emperorservers.com). ACSM has a "hybrid" race mode allowing users to register with custom cars / liveries while also leaving empty cars with random liveries for people who didn't register.
 
-## 1. Upload and Unpack
+## 1. Upload and unpack
 
-First you need to download the latest ACSM Linux 64-bit binaries as a zip file from [Emperor Servers](https://emperorserver.com). Using `scp` or something like [FileZilla](https://filezilla-project.org/) in SFTP mode (note you will have to manually type in the path to your private key file, because the `Browse` dialog only sees files with extensions), upload the zip file and the `ACSM.license` file into its own folder. Then, in an `ssh` session, navigate to this folder and run a commands like
+First you need to download the latest ACSM Linux 64-bit binaries as a zip file from [Emperor Servers](https://emperorserver.com). Using `scp` or something like [FileZilla](https://filezilla-project.org/) in SFTP mode (note you will have to manually type in the path to your private key file, because the `Browse` dialog only sees files with extensions), upload the zip file and the `ACSM.license` file into its own folder. Then, in an `ssh` session, navigate to this folder with something like
 ```console
-7z x your-server-manager-filename.zip
-rm your-server-manager-filename.zip
+cd /home/yourusername/path/to/acsm
 ```
-but with the appropriate file name. Next, edit the `config.yml` file with
+
+and unpack the uploaded zip file with a command like
+
+```console
+7z x your-server-manager-zip-file-name.zip
+rm your-server-manager-zip-file-name.zip
+```
+
+## 2. Configure the server
+
+Next, edit the `config.yml` file (in the same directory) with
+
 ```console
 nano config.yml
 ```
-The instructions are contained within, but, for reference, here are my settings, with comments explaining my choices
+
+The instructions and explanation are contained within, but here are my settings for reference, with comments explaining the more important choices
+
 ```YAML
 steam:
   username: myusername # Good to make a separate account so no one takes your credentials
@@ -212,33 +224,45 @@ championships:
 lua:
   enabled: false
 ```
-Finally, start server manager with
+Once you are satisfied, save and exit with `ctrl`-`s` and `ctrl`-`x` (see bottom menu for hints).
+
+
+## 3. Start the server in interactive mode
+
+You can start server manager from the same directory with
+
 ```console
 ./server-manager
 ```
-You should see a bunch of messages, and hopefully no errors or warnings. On some VPS's (e.g., AWS), I get warning about memory that can be avoided by running these commands once (as a user with `sudo` privileges):
+
+You should see a bunch of messages, and hopefully no errors or warnings. On some VPS's (e.g., AWS), I get warning about memory that can be fixed by running these commands once (with a user having `sudo` privileges):
 ```console
 sudo sysctl -w net.core.wmem_default=2000000
 sudo sysctl -w net.core.wmem_max=2000000
 sudo sysctl -w net.core.rmem_default=2000000
 sudo sysctl -w net.core.rmem_max=2000000
 ```
-To test it, go to `http://your-server-address:8772`, and login with the default / temporary admin credentials:
+
+Once it's running, you can go to `http://your-server-address:8772` with your web browser, login with the default / temporary admin credentials
+
 ```
 Username: admin
 Password: servermanager
 ```
-update your password (following the prompt), and input your name / SteamID (I leave the rest blank). Importantly,  
+
+update your password (as prompted), and input your name / SteamID (I leave the rest blank). Then:
+
  * Choose `Server`->`Server Options`, and make sure `Enable Content Manager Wrapper` is set to `On`. This is used by the monitor.
  * Choose `Server`->`Accounts`, and click `Enable Public Access` if you want everyone to be able to register and see results, etc, without setting up an account (way easier).
 
-Once you feel confident it is working, you can quit the server manager running in your `ssh` session with `ctrl`-`c`, and then run it in a persistent mode with a command like
+You can then pick one of the existing default events and click the `Start` button; in the upper right you will see that the event is running. That's it! Go see if you can find and join your server!
+
+Once you feel confident it is working, you can quit server manager in your `ssh` session with `ctrl`-`c`, and then run it in a persistent mode with a command like
 ```console
 nohup ./server-manager > /path/to/where/you/want/the/log/files/server-manager.log &
 ```
 
-At this point you're good to go. Set up a race and go race! The tools below will help you upload content and monitor the server through Discord.
-
+At this point you're good to go. Configure a race via the web browser and go race! If you want to streamline the upload process and have a discord monitor bot, check out the "Tools" section below.
 
 
 
