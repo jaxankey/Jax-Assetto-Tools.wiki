@@ -342,11 +342,11 @@ There is also a button that only packages / updates the liveries. You can also s
 
 ... but you have to do some legwork to configure it first! After we launch it!
 
-### 1. Launch uploader.py or uploader
+### 1. Launch uploader.py or uploader.exe
 
-The bleeding-edge version of the uploader is the python file `uploader.py`, which can be run with any python installation having the appropriate libraries (installed via `pip`, e.g.). The only non-standard libraries that might need installation are `pyperclip` and `dateutil`, but you will see which ones you need by trying to run it. :) You can also get the slowly-evolving (and hopefully more stable!) standalone executable from the [releases](https://github.com/jaxankey/Jax-Assetto-Tools/releases) section. That's just a double-click to run. 👍 
+The bleeding-edge version of the uploader is the python file `uploader.py`, which can be run with any python installation having the appropriate libraries. The only non-standard libraries that might need installation are `pyperclip` and `dateutil`, both of which can be installed with `pip` (you will see which ones you need by trying to run `uploader.py`). You can also get the slowly-evolving (and hopefully more stable!) standalone executable from the [releases](https://github.com/jaxankey/Jax-Assetto-Tools/releases) section. That's just a double-click run. 👍 
 
-The first time you run uploader, it will ask you to create a new profile, and present you with the "Settings" tab:
+The first time you run uploader, it will ask you to create a new profile, and present you with the `Settings` tab:
 
 ![Settings Tab](https://github.com/jaxankey/Jax-Assetto-Tools/blob/main/screenshots/uploader-settings.png)
 
@@ -354,9 +354,9 @@ There is a lot going on here, but you can just go down them one by one. Most are
 
  * **Mode:** This changes how the uploader behaves. It's a very different process for Server Manager Premium and the vanilla server. In this section we only discuss the "Server Manager" option, so please select that ;).
  * **SSH Login, Port, and Private Key File:** These are identical to what you use for normal `ssh` access.
- * **Local Assetto Path:** You must provide the local path to your AC installation, specifically the folder containing the "content" folder.
- * **Remote Assetto Path:** You must provide the remote path as well. Note this path is configured in `config.yml` (see above) and the folder itself is only created after you first run the server. It must also contain a "content" folder.
- * **Remote Championship JSON:** To allow drivers to register, you must configure and download a "Championship" via the web interface.
+ * **Local Assetto Path:** You must provide the local path to your AC installation, specifically the folder containing the `content` folder.
+ * **Remote Assetto Path:** You must provide the remote path as well. Note this path is configured in `config.yml` (see above) and the folder itself is only created after you first run the server. It must also contain a `content` folder.
+ * **Remote Championship JSON:** To allow users to register, you must configure and download a "Championship". From the web interface's top menu, click `Championships` and select `Create New`. Configure it how you want (I make it "open" so people who didn't sign up can still race), but definitely enable the sign up form. In the "Class" section you can pick any car or group of cars; it doesn't matter because it this will be overwritten. When everything looks how you want it, click `Add an Event`. Configure the event as you see fit (noting that the car entries will be overwritten), and then click `Finish Creating Championship` at the bottom. Tada, you now have a championship with one event, perfect for a weekly race. If you look at the address bar in your browser, you will see the championship's internal name, which is a bunch of random characters after the last `/`, e.g., `http://your.server.address:8772/championship/8c360cea-7f38-47b3-a66d-fbd670a3e583`. If you look in the server's json folder (I use the actual folder `json`), you will find a `championships` folder containing a `.json` file with the same name. Paste the full path to this json file into the `Remote Championship JSON` field, and click `Download` to save this information locally. This is what will be edited and re-uploaded every week. Note you cannot use this file after an event has started; it gets all janked up!
 
 
 
